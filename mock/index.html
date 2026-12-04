@@ -3,379 +3,338 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polychronis · Showcase Mock</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg1:#fff3c4;--bg2:#bfe3ff;--fg:#2b3a55;--card:rgba(255,255,255,.7);--accent:#ff9ec4;--h1:#bfe8c4;--h2:#9fd8b0;--h3:#7cc79a}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:Nunito,ui-rounded,system-ui,sans-serif;color:var(--fg);background:linear-gradient(var(--bg1),var(--bg2)) fixed;min-height:100vh;overflow-x:hidden}
-h1,h2,h3{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;line-height:1.05}
-main{margin-left:170px;position:relative;z-index:2}
-section{min-height:100vh;padding:12vh 6vw 14vh 3vw;position:relative;display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden}
-.eyebrow{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;opacity:.75}
-h1{font-size:clamp(3.2rem,8.5vw,7rem);font-weight:800;background:linear-gradient(90deg,var(--accent),var(--fg) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 14px rgba(0,0,0,.08))}
-h2{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;text-shadow:0 4px 18px rgba(255,255,255,.35)}
-p.lead{font-size:1.25rem;max-width:34ch;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:980px;position:relative;z-index:2}
-.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:26px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.5)}
-.card h3{font-size:1.4rem;margin-bottom:6px}
-.card small{opacity:.8;font-weight:700}
-.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:3px 12px;font-size:.75rem;font-weight:800;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 18px;background:var(--fg);color:var(--bg1);cursor:pointer;margin-top:12px;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.bar{height:14px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;margin:6px 0 12px}
-.bar i{display:block;height:100%;border-radius:9px;background:var(--accent);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s}
-.photo{height:150px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.1));position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem}
-.box{position:absolute;inset:16% 22% 10% 22%;border:3px dashed var(--accent);border-radius:12px;animation:pulse 2s ease-in-out infinite}
-.box b{position:absolute;top:-14px;left:-3px;background:var(--accent);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:8px}
-@keyframes pulse{50%{transform:scale(1.05);opacity:.7}}
-.coffins{display:flex;gap:14px;position:relative;z-index:2}
-.coffin{width:130px;height:210px;clip-path:polygon(28% 0,72% 0,100% 22%,76% 100%,24% 100%,0 22%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px;font-weight:800;text-align:center;font-size:.8rem;color:#fff;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
-/* world (fixed backdrop layers) */
-.world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.orb{position:absolute;width:96px;height:96px;border-radius:50%;will-change:transform}
-.orb:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 35%,rgba(0,0,0,.12) 0 9%,transparent 10%),radial-gradient(circle at 62% 60%,rgba(0,0,0,.1) 0 12%,transparent 13%),radial-gradient(circle at 55% 22%,rgba(0,0,0,.08) 0 6%,transparent 7%);opacity:var(--moon,0)}
-.hill{position:absolute;left:0;bottom:0;width:300vw;will-change:transform}
-.hill path{transition:none}
-canvas#fx{position:absolute;inset:0;width:100%;height:100%}
-/* parallax decor inside sections */
-.deco{position:absolute;pointer-events:none;will-change:transform;z-index:1;opacity:.9}
-.cloud{width:140px;height:52px;background:#fff;border-radius:60px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.06))}
-.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
-.cloud:before{width:64px;height:64px;top:-30px;left:20px}.cloud:after{width:48px;height:48px;top:-20px;left:72px}
-.glyph{font-size:2.6rem;filter:drop-shadow(0 8px 10px rgba(0,0,0,.15))}
-/* reveal */
-.rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-.card.rv.in:hover{transform:translateY(-6px) rotate(-.6deg);transition-duration:.25s}
-.in .bar i,.bar.in i{width:var(--w)}
-/* timeline */
-.timeline{position:fixed;left:0;top:0;bottom:0;width:170px;z-index:10;pointer-events:none;color:var(--fg)}
-.rail{position:absolute;left:46px;top:6vh;bottom:6vh;width:6px;margin-left:-3px;border-radius:6px;background:currentColor;opacity:.18}
-.fill{position:absolute;left:46px;top:6vh;width:6px;margin-left:-3px;border-radius:6px;background:linear-gradient(var(--accent),var(--fg));height:0;box-shadow:0 0 14px var(--accent)}
-.walker{position:absolute;left:46px;width:75px;height:150px;transform:translate(-50%,-100%);will-change:top}
-.walker svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
-.age{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;background:var(--card);backdrop-filter:blur(6px);border-radius:999px;padding:2px 10px;font-weight:800;font-size:.7rem;white-space:nowrap}
-.leg,.arm{transform-box:fill-box;transform-origin:50% 0}
-.walking .legL{animation:swing .45s ease-in-out infinite alternate}
-.walking .legR{animation:swing .45s ease-in-out infinite alternate-reverse}
-.walking .armL{animation:swing .45s ease-in-out infinite alternate-reverse}
-.walking .armR{animation:swing .45s ease-in-out infinite alternate}
-@keyframes swing{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-.walker svg #torsoWrap{transition:none}
-.walking #bob{animation:stepbob .45s ease-in-out infinite alternate}
-@keyframes stepbob{to{transform:translateY(-3px)}}
-.station{pointer-events:auto;cursor:pointer;color:inherit;text-decoration:none;position:absolute;left:126px;width:84px;transform:translate(-50%,-50%) scale(.75);text-align:center;opacity:.5;transition:.6s cubic-bezier(.2,.8,.2,1)}
-.station:hover{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
-.station:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:16px}
-.station.on{transform:translate(-50%,-50%) scale(1.1);opacity:1}
-.station svg{width:72px;height:72px;display:block;margin:0 auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
-.station span{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--card);padding:2px 8px;border-radius:9px;white-space:nowrap}
-.bobA{animation:bob 1.6s ease-in-out infinite}.tap{animation:tap 1s ease-in-out infinite}.wob{animation:wob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}@keyframes tap{50%{transform:rotate(-4deg)}}@keyframes wob{50%{transform:rotate(3deg)}}
-/* respect toggle */
-.respect{position:fixed;top:16px;right:18px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--card);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;font-weight:800;font-size:.85rem;cursor:pointer;border:0;color:var(--fg);font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.respect i{width:38px;height:22px;border-radius:12px;background:rgba(0,0,0,.25);position:relative;transition:.3s}
-.respect i:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.3s}
-.respect[aria-checked=true] i{background:var(--accent)}.respect[aria-checked=true] i:after{left:19px}
-.stars{position:absolute;inset:0;pointer-events:none}
-@media(max-width:700px){main{margin-left:92px}.timeline{width:92px}.rail,.fill,.walker{left:30px}.walker{width:50px;height:100px}.station{display:none}.coffins{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.walking *{animation:none!important}}
-</style>
+<title>Polychronis · Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
+<!-- ============ the world (fixed, behind everything) ============ -->
 <div class="world" aria-hidden="true">
-  <div class="orb" id="orb"></div>
-  <svg class="hill" id="hill1" viewBox="0 0 1000 200" preserveAspectRatio="none" style="height:42vh"><path fill="var(--h1)"/></svg>
-  <svg class="hill" id="hill2" viewBox="0 0 1000 200" preserveAspectRatio="none" style="height:32vh"><path fill="var(--h2)"/></svg>
-  <svg class="hill" id="hill3" viewBox="0 0 1000 200" preserveAspectRatio="none" style="height:22vh"><path fill="var(--h3)"/></svg>
+  <canvas id="sky"></canvas>
+  <div id="scenery"></div>
+  <svg id="lights"></svg>
   <canvas id="fx"></canvas>
 </div>
 
-<button class="respect" role="switch" aria-checked="false" aria-label="Respect Mode"><i></i>Respect Mode</button>
+<header class="hud" aria-live="polite">
+  <div class="hud-chapter"><span id="hudNum">Prologue</span><b id="hudName">Polychronis</b></div>
+  <div class="hud-bar"><i id="hudFill"></i></div>
+</header>
 
+<button class="respect" id="respect" role="switch" aria-checked="false" aria-label="Respect Mode"><i></i>Respect Mode</button>
+
+<!-- ============ life timeline ============ -->
 <nav class="timeline" aria-label="Life timeline">
-  <div class="rail" aria-hidden="true"></div><div class="fill" aria-hidden="true"></div>
-
-  <!-- the person: one figure that is re-drawn for every age -->
+  <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+  <div id="ticks" aria-hidden="true"></div>
   <div class="walker" id="walker" aria-hidden="true">
-    <svg viewBox="-50 -200 100 200">
-      <ellipse cx="0" cy="0" rx="26" ry="4.5" fill="rgba(0,0,0,.2)"/>
-      <g id="bob">
-        <g id="cane" opacity="0"><path d="M30 -2V-60" stroke="#8a5a3b" stroke-width="4" stroke-linecap="round"/><path d="M30 -60q0 -9 -9 -6" stroke="#8a5a3b" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-        <g class="leg legL"><rect id="legL1" rx="5" fill="#6f86c9"/><rect id="legL2" rx="3" fill="#5a4a6a"/></g>
-        <g class="leg legR"><rect id="legR1" rx="5" fill="#6f86c9"/><rect id="legR2" rx="3" fill="#5a4a6a"/></g>
-        <g id="torso">
-          <rect id="body" rx="14" fill="#9fd4ff"/>
-          <g id="tie" opacity="0"><path d="M0 0L-9 -5V5zM0 0L9 -5V5z" fill="#e0245e"/><circle r="2.5" fill="#b3123f"/></g>
-          <g class="arm armL"><rect id="armL" rx="5" fill="#9fd4ff"/><circle id="handL" fill="#ffd9bf"/></g>
-          <g class="arm armR"><rect id="armR" rx="5" fill="#9fd4ff"/><circle id="handR" fill="#ffd9bf"/></g>
-          <g id="head">
-            <circle cx="-20" cy="3" r="4.2" fill="#ffd9bf"/><circle cx="20" cy="3" r="4.2" fill="#ffd9bf"/>
-            <circle r="20" fill="#ffd9bf"/>
-            <path id="hair" d="M-21 -2A21 21 0 0 1 21 -2Q15 -12 0 -8Q-15 -12 -21 -2Z" fill="#6b4a32"/>
-            <circle cx="-11" cy="8" r="3.6" fill="#ff9ec4" opacity=".45"/><circle cx="11" cy="8" r="3.6" fill="#ff9ec4" opacity=".45"/>
-            <circle cx="-7" cy="2" r="2.6" fill="#2b3a55"/><circle cx="7" cy="2" r="2.6" fill="#2b3a55"/>
-            <circle cx="-6.2" cy="1.2" r=".9" fill="#fff"/><circle cx="7.8" cy="1.2" r=".9" fill="#fff"/>
-            <path d="M-6 10Q0 16 6 10" stroke="#b5453b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <g id="wrinkles" opacity="0" stroke="rgba(60,40,40,.35)" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M-10 -9q10 -3 20 0"/><path d="M-17 5l-3 2M-17 8l-3 0M17 5l3 2M17 8l3 0"/></g>
-            <g id="glasses" opacity="0" stroke="#5a4a6a" stroke-width="1.8" fill="rgba(255,255,255,.15)"><circle cx="-7" cy="2" r="6.2"/><circle cx="7" cy="2" r="6.2"/><path d="M-1 2h2"/></g>
-          </g>
-        </g>
-      </g>
-    </svg>
-    <div class="age" id="agetxt">age 0</div>
+    <div class="quip" id="quip"></div>
+    <div class="age" id="agetxt">newborn</div>
   </div>
 
-  <a class="station" data-for="hatch" href="#hatch" aria-label="Jump to hatch">
+  <a class="station" data-for="hatch" href="#hatch" aria-label="Jump to Hatch, the baptism">
     <svg viewBox="0 0 100 100" class="bobA"><circle cx="50" cy="56" r="30" fill="#ffd9bf"/><path d="M20 48a30 26 0 0 1 60 0z" fill="#8fd0ff"/><circle cx="50" cy="20" r="7" fill="#ff9ec4"/><circle cx="39" cy="58" r="4.5" fill="#2b3a55"/><circle cx="61" cy="58" r="4.5" fill="#2b3a55"/><circle cx="37.5" cy="56.5" r="1.4" fill="#fff"/><circle cx="59.5" cy="56.5" r="1.4" fill="#fff"/><path d="M42 70q8 8 16 0" stroke="#2b3a55" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="30" cy="68" r="5" fill="#ffb3c7" opacity=".7"/><circle cx="70" cy="68" r="5" fill="#ffb3c7" opacity=".7"/></svg>
     <span>Baptism</span></a>
-
-  <a class="station" data-for="match" href="#match" aria-label="Jump to match">
+  <a class="station" data-for="match" href="#match" aria-label="Jump to Match, the wedding">
     <svg viewBox="0 0 100 100" class="tap"><path d="M26 90c0-30 10-44 24-44s24 14 24 44z" fill="#fff"/><path d="M50 8c-22 0-30 22-30 44 10-6 20-8 30-8s20 2 30 8c0-22-8-44-30-44z" fill="#f7d6e0" opacity=".9"/><circle cx="50" cy="36" r="17" fill="#ffd9bf"/><path d="M33 34c4-14 30-14 34 0-8-4-26-4-34 0z" fill="#5a3b2e"/><circle cx="44" cy="38" r="2.6" fill="#2b3a55"/><circle cx="57" cy="38" r="2.6" fill="#2b3a55"/><path d="M45 45q5 4 10 0" stroke="#d6336c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="72" cy="66" r="9" fill="#ff6f9c"/><circle cx="66" cy="62" r="6" fill="#ff9ec4"/><path d="M72 74v14" stroke="#4caf50" stroke-width="3"/></svg>
     <span>Waiting…</span></a>
-
-  <a class="station" data-for="dispatch" href="#dispatch" aria-label="Jump to dispatch">
+  <a class="station" data-for="dispatch" href="#dispatch" aria-label="Jump to Dispatch, the send-off">
     <svg viewBox="0 0 100 100" class="wob"><path d="M34 8h32l22 24-14 62H26L12 32z" fill="#b9a6e8"/><path d="M34 8h32l22 24H12z" fill="#d9ccf2"/><rect x="36" y="46" width="28" height="9" rx="4" fill="#fff" opacity=".8"/><circle cx="50" cy="26" r="4" fill="#ff9ec4"/><circle cx="41" cy="22" r="3" fill="#ffd166"/><circle cx="59" cy="22" r="3" fill="#8fd0ff"/><rect x="62" y="66" width="30" height="20" rx="5" fill="#fff9f2"/><text x="77" y="80" font-size="9" text-anchor="middle" fill="#2b3a55" font-family="sans-serif" font-weight="800">TBD</text></svg>
     <span>Booked</span></a>
 </nav>
 
 <main>
-  <!-- HERO -->
-  <section id="hero">
-    <div class="deco cloud" data-speed="-.14" style="top:14%;left:55%"></div>
-    <div class="deco cloud" data-speed=".1" style="top:60%;left:70%;scale:.7"></div>
-    <div class="deco glyph" data-speed=".2" style="top:30%;left:86%">✨</div>
-    <div class="eyebrow rv">A voice concierge for every ceremony</div>
-    <h1 class="rv">Poly&shy;chronis</h1>
-    <p class="lead rv" data-calm="Many years. One gentle host for every ceremony of your life.">Talk to him. Smile at him. He plans every ceremony of your life. For many years.</p>
-    <div class="grid" style="max-width:720px">
-      <div class="card rv"><span class="tag">ElevenAgents</span><h3>The Concierge</h3><small>Talks, and drives the screen with tools</small></div>
-      <div class="card rv"><span class="tag">Voice Design</span><h3>Face-to-Voice</h3><small>Your smile becomes a brand-new voice</small>
-        <br><button class="btn" data-say="This is what your face sounds like, darling.">▶ Hear my face</button></div>
-    </div>
-    <div class="eyebrow">↓ scroll through a life</div>
-  </section>
+  <!-- ============ PROLOGUE ============ -->
+  <section id="prologue" class="chapter">
+    <div class="bigword" data-drift="1" aria-hidden="true">ΠΟΛΥΧΡΟΝΗΣ</div>
+    <div class="content two">
+      <div class="chapter-head">
+        <div class="eyebrow rv">A voice concierge for every ceremony</div>
+        <h1 class="rv">Polychronis</h1>
+        <div class="greek rv"><span id="greekName">Πολυχρόνης</span> · <em>“many years”</em></div>
+        <p class="lead rv" data-calm="One warm host for the baptism, the wedding and, one day, the send-off.">Talk to him. Smile at him. He plans your baptism, your wedding and your send-off out loud, with a cast of AI voices.</p>
+        <div class="chips rv"><span>🎙 You talk</span><span>🙂 He reads your face</span><span>📅 He books it</span></div>
+        <a class="btn big rv" href="#hatch">Begin a life ↓</a>
+      </div>
 
-  <!-- HATCH -->
-  <section id="hatch">
-    <div class="deco cloud" data-speed="-.2" style="top:8%;left:62%"></div>
-    <div class="deco glyph" data-speed=".16" style="top:20%;left:84%">🎈</div>
-    <div class="deco glyph" data-speed="-.1" style="top:70%;left:78%">⭐</div>
-    <div class="deco glyph" data-speed=".24" style="top:52%;left:90%">🎈</div>
-    <div class="deco glyph" data-speed="-.28" style="top:84%;left:58%">🍼</div>
-    <div class="eyebrow rv">Hatch · baptism</div>
-    <h2 class="rv">Whose grandpa<br>is it, really?</h2>
-    <p class="lead rv" data-calm="A baby photo, two grandfathers, and one gentle verdict.">Baby photo. Two grandfathers. One scientific verdict that ends a family war.</p>
-    <div class="grid">
-      <div class="card rv"><span class="tag">Grandpa Resemblance</span><h3>Landmark math</h3>
-        <small>Grandpa Nikos · 62%</small><div class="bar" style="--w:62%"><i></i></div>
-        <small>Grandpa Stavros · 38%</small><div class="bar" style="--w:38%"><i style="opacity:.5"></i></div>
-        <small>Winner gets the name.</small></div>
-      <div class="card rv"><span class="tag">Eleven v4 + Voice Design</span><h3>Baby at 30</h3>
-        <small>A designed voice thanks the winner.</small><br>
-        <button class="btn" data-say="Grandpa Nikos, thank you for the name. Please note the nose is entirely yours.">▶ Play thank-you</button></div>
-    </div>
-  </section>
-
-  <!-- MATCH -->
-  <section id="match">
-    <div class="deco glyph" data-speed="-.24" style="top:12%;left:70%">💗</div>
-    <div class="deco glyph" data-speed=".14" style="top:40%;left:88%">🌸</div>
-    <div class="deco glyph" data-speed="-.1" style="top:75%;left:66%">💖</div>
-    <div class="deco glyph" data-speed=".26" style="top:60%;left:92%">💍</div>
-    <div class="deco glyph" data-speed="-.3" style="top:88%;left:82%">🕊️</div>
-    <div class="eyebrow rv">Match · wedding</div>
-    <h2 class="rv">Find the aunt<br>before she finds you</h2>
-    <p class="lead rv" data-calm="Seating, speeches and a calm room. Everyone gets a good seat.">Point the camera at the room. Polychronis boxes the aunts and predicts the question.</p>
-    <div class="grid">
-      <div class="card rv"><span class="tag">Aunt Detector</span><h3>Room scan</h3>
-        <div class="photo">👥<div class="box"><b>AUNT · 94%</b></div></div>
-        <small>Time to "and when is YOUR turn?": 3 min</small></div>
-      <div class="card rv"><span class="tag">Voice Design</span><h3>The aunt voice</h3>
-        <small>A designed voice asks the judge directly.</small><br>
-        <button class="btn" data-say="And when is YOUR turn, darling?">▶ Play the aunt</button></div>
-      <div class="card rv"><span class="tag">Text to Dialogue</span><h3>Heckled best man</h3>
-        <small>Two relatives, one speech, zero mercy.</small></div>
+      <article class="card scan tilt rv" id="scan">
+        <span class="tag">Voice Design · Face-to-Voice</span>
+        <h3>What does your face sound like?</h3>
+        <div class="scan-stage">
+          <svg viewBox="0 0 200 220" aria-hidden="true">
+            <path d="M40 220c6-30 30-42 60-42s54 12 60 42z" fill="#8fb4ff"/>
+            <rect x="86" y="168" width="28" height="22" fill="#f1c7a3"/>
+            <ellipse cx="100" cy="118" rx="60" ry="76" fill="#f6d2b4"/>
+            <path d="M40 104c-2-46 24-66 60-66s64 20 60 66c-8-22-26-30-44-28-12 1-22-10-30-6-14 6-34 10-46 34z" fill="#4a3426"/>
+            <path d="M68 96q10-6 20 0M112 96q10-6 20 0" stroke="#4a3426" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="78" cy="110" rx="7" ry="5" fill="#2b2b40"/><ellipse cx="122" cy="110" rx="7" ry="5" fill="#2b2b40"/>
+            <path d="M100 112q-7 18 0 26" stroke="#d9a283" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M82 158q18 16 36 0" stroke="#b5453b" stroke-width="4" fill="#fff" stroke-linecap="round"/>
+            <circle cx="66" cy="136" r="8" fill="#ff9ec4" opacity=".35"/><circle cx="134" cy="136" r="8" fill="#ff9ec4" opacity=".35"/>
+            <g class="mesh" id="mesh"></g>
+          </svg>
+          <div class="scanline"></div>
+          <div class="scan-label" id="scanLabel">Camera ready</div>
+        </div>
+        <div class="persona" id="persona"></div>
+        <div class="wave" id="scanWave"></div>
+        <div class="row"><button class="btn" id="scanBtn">◉ Scan my face</button><span class="note">Face data never leaves the browser</span></div>
+      </article>
     </div>
   </section>
 
-  <!-- DISPATCH -->
-  <section id="dispatch">
-    <div class="stars" id="stars"></div>
-    <div class="deco glyph" data-speed="-.18" style="top:10%;left:80%">🕯️</div>
-    <div class="eyebrow rv">Dispatch · your final vacation, planned by you</div>
-    <h2 class="rv" data-calm="Plan your send-off,<br>gently">Plan your send-off.<br>Check-out is flexible.</h2>
-    <p class="lead rv" data-calm="Choose what feels right. Everything here is yours to decide.">Your face is matched to a coffin and a soil, like booking a luxury trip.</p>
-    <div class="coffins rv">
-      <div class="coffin" style="background:#7a5a8c;transform:rotate(-4deg)">Mahogany<br>Strong CEO energy</div>
-      <div class="coffin" style="background:#9a8fc2;transform:translateY(-14px)">Unfinished pine<br>Student energy</div>
-      <div class="coffin" style="background:#6f7fb0;transform:rotate(4deg)">Willow<br>Quietly iconic</div>
-    </div>
-    <div class="grid">
-      <div class="card rv"><span class="tag">Soil Sommelier</span><h3>Cretan red clay</h3><small data-calm="Warm, earthy, with a view of the sea.">Notes of oregano and stubbornness.</small><br>
-        <button class="btn" data-say="Cretan red clay. Notes of oregano and stubbornness. An excellent year.">▶ Narrate</button></div>
-      <div class="card rv"><span class="tag">Voice Cloning · opt-in</span><h3>Your eulogy, your voice</h3><small>From a 30-second sample you record yourself.</small><br>
-        <button class="btn" data-say="Thank you all for coming. I planned this myself, so everything is exactly on time.">▶ Play eulogy</button></div>
-      <div class="card rv"><span class="tag">Eleven Music</span><h3>The send-off song</h3><small>Twenty seconds, in your style.</small></div>
+  <div class="ribbon" aria-label="ElevenLabs products used"><div class="ribbon-track" id="ribbon">
+    <span>ElevenAgents</span><span>Agent client tools</span><span>Eleven v4 TTS + audio tags</span><span>Voice Design</span><span>Instant Voice Cloning</span><span>Text to Dialogue</span><span>Sound Effects</span><span>Eleven Music</span>
+    <span>ElevenAgents</span><span>Agent client tools</span><span>Eleven v4 TTS + audio tags</span><span>Voice Design</span><span>Instant Voice Cloning</span><span>Text to Dialogue</span><span>Sound Effects</span><span>Eleven Music</span>
+  </div></div>
+
+  <!-- ============ HATCH ============ -->
+  <section id="hatch" class="chapter">
+    <div class="bigword" data-drift="-1" aria-hidden="true">HATCH</div>
+    <div class="deco" data-speed=".22" style="top:14%;right:6%">🎈</div>
+    <div class="deco" data-speed="-.18" style="top:62%;right:3%">🕊️</div>
+    <div class="content">
+      <div class="chapter-head">
+        <div class="eyebrow rv">Chapter I · Hatch · Baptism</div>
+        <h2 class="rv" data-calm="A name, chosen with love.">Whose grandpa is it, really?</h2>
+        <p class="lead rv" data-calm="Add a photo of the baby and both grandfathers. Polychronis finds the family resemblance, gently.">Scan the baby and both grandpas. Real landmark math picks the winner, and the winner's name goes on the baby. One photo ends a family war.</p>
+      </div>
+      <div class="demos">
+        <article class="card grandpa tilt rv" id="grandpa">
+          <span class="tag">Grandpa Resemblance Engine</span>
+          <h3>Whose nose is it?</h3>
+          <div class="family">
+            <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 45 L18 45"/><path d="M50 45 L82 45"/></svg>
+            <figure class="gp" data-i="0">
+              <div class="crown">👑</div>
+              <svg class="face" viewBox="0 0 120 140" aria-hidden="true">
+                <path d="M14 140c4-26 22-38 46-38s42 12 46 38z" fill="#7a8fb8"/>
+                <circle cx="60" cy="66" r="38" fill="#f2c9a8"/>
+                <path d="M22 54c2-24 20-34 38-34s36 10 38 34c-10-8-24-12-38-12s-28 4-38 12z" fill="#5d6b7a"/>
+                <path d="M16 54h88" stroke="#4a5664" stroke-width="5" stroke-linecap="round"/>
+                <path d="M38 60l12 2M70 62l12-2" stroke="#e9e9e9" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="46" cy="70" r="3.5" fill="#2b2b40"/><circle cx="74" cy="70" r="3.5" fill="#2b2b40"/>
+                <ellipse cx="60" cy="82" rx="12" ry="10" fill="#e8a98a"/>
+                <path d="M36 94c8-8 16-6 24-2 8-4 16-6 24 2-8 6-16 4-24 0-8 4-16 6-24 0z" fill="#f2f2f2"/>
+                <path d="M52 102q8 5 16 0" stroke="#9b5a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <g class="lm"><circle cx="46" cy="70" r="3"/><circle cx="74" cy="70" r="3"/><circle cx="60" cy="82" r="3"/><circle cx="48" cy="100" r="3"/><circle cx="72" cy="100" r="3"/></g>
+              </svg>
+              <figcaption>Pappoús Nikos<b class="score" data-to="62">0%</b></figcaption>
+            </figure>
+            <figure class="baby">
+              <svg class="face" viewBox="0 0 120 140" aria-hidden="true">
+                <path d="M20 140c4-22 20-32 40-32s36 10 40 32z" fill="#bfe3ff"/>
+                <circle cx="60" cy="68" r="40" fill="#ffd9bf"/>
+                <path d="M56 30q-2-14 12-13q-7 4-4 13" stroke="#c49a6c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <circle cx="44" cy="66" r="6.5" fill="#2b3a55"/><circle cx="76" cy="66" r="6.5" fill="#2b3a55"/>
+                <circle cx="42" cy="64" r="2" fill="#fff"/><circle cx="74" cy="64" r="2" fill="#fff"/>
+                <ellipse cx="60" cy="80" rx="10" ry="8" fill="#f2b394"/>
+                <ellipse cx="60" cy="94" rx="4" ry="3.5" fill="#c0574a"/>
+                <circle cx="34" cy="82" r="6" fill="#ff9ec4" opacity=".5"/><circle cx="86" cy="82" r="6" fill="#ff9ec4" opacity=".5"/>
+                <g class="lm"><circle cx="44" cy="66" r="3"/><circle cx="76" cy="66" r="3"/><circle cx="60" cy="80" r="3"/><circle cx="54" cy="94" r="3"/><circle cx="66" cy="94" r="3"/></g>
+              </svg>
+              <figcaption>The baby</figcaption>
+            </figure>
+            <figure class="gp" data-i="1">
+              <svg class="face" viewBox="0 0 120 140" aria-hidden="true">
+                <path d="M14 140c4-26 22-38 46-38s42 12 46 38z" fill="#9aa37a"/>
+                <circle cx="60" cy="66" r="38" fill="#f0c4a0"/>
+                <path d="M24 70c0-12 4-22 8-26M96 70c0-12-4-22-8-26" stroke="#d9d9d9" stroke-width="8" stroke-linecap="round"/>
+                <ellipse cx="50" cy="40" rx="11" ry="5" fill="#fff" opacity=".35"/>
+                <circle cx="46" cy="70" r="2.8" fill="#2b2b40"/><circle cx="74" cy="70" r="2.8" fill="#2b2b40"/>
+                <g fill="rgba(255,255,255,.3)" stroke="#3a3a55" stroke-width="2.5"><circle cx="46" cy="70" r="10"/><circle cx="74" cy="70" r="10"/><path d="M56 70h8"/></g>
+                <path d="M60 74q-5 10 0 12" stroke="#c98b6c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M50 96q10 4 20 0" stroke="#9b5a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <g class="lm"><circle cx="46" cy="70" r="3"/><circle cx="74" cy="70" r="3"/><circle cx="60" cy="84" r="3"/><circle cx="50" cy="96" r="3"/><circle cx="70" cy="96" r="3"/></g>
+              </svg>
+              <figcaption>Pappoús Stavros<b class="score" data-to="38">0%</b></figcaption>
+            </figure>
+          </div>
+          <div class="reel-wrap"><span class="note">Name<br>Roulette</span><div class="reel"><div class="reel-track" id="reel"></div></div></div>
+          <p class="note" id="gpVerdict" style="margin-top:8px">Ready to compare three faces.</p>
+          <div class="row"><button class="btn" id="gpBtn">Compare faces</button></div>
+        </article>
+
+        <article class="card baby30 tilt rv">
+          <span class="tag">Eleven v4 · Voice Design</span>
+          <h3>The baby, at 30</h3>
+          <svg class="avatar" viewBox="0 0 110 110" aria-hidden="true">
+            <path d="M18 110c4-20 18-30 37-30s33 10 37 30z" fill="#2f3b68"/>
+            <circle cx="55" cy="50" r="27" fill="#ffd9bf"/>
+            <path d="M28 46c0-18 12-26 27-26s27 8 27 26c-6-8-14-12-27-12s-21 4-27 12z" fill="#5a3b2e"/>
+            <circle cx="45" cy="50" r="3" fill="#2b3a55"/><circle cx="65" cy="50" r="3" fill="#2b3a55"/>
+            <ellipse cx="55" cy="60" rx="8" ry="6.5" fill="#e8a98a"/>
+            <path d="M34 66c6 14 36 14 42 0-6 4-12 6-21 6s-15-2-21-6z" fill="#5a3b2e"/>
+          </svg>
+          <p class="q" data-calm="“Pappoú Nikos, thank you for my name.”">“<em>[warmly]</em> Pappoú Nikos, thank you for the name. <em>[laughs]</em> And for the nose.”</p>
+          <p class="note">A brand-new voice, designed from the baby's face plus thirty years.</p>
+          <div class="wave" id="b30Wave"></div>
+          <div class="row"><button class="btn" data-wave="#b30Wave" data-pitch=".8" data-say="[warmly] Pappoú Nikos, thank you for the name. [laughs] And for the nose." data-say-calm="Pappoú Nikos, thank you for my name.">▶ Play the thank-you</button></div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- CLOSE -->
-  <section id="close" style="min-height:80vh">
-    <div class="eyebrow rv">Checkout</div>
-    <h2 class="rv" data-calm="Your plan is saved.">Your Forever Package</h2>
-    <div class="card rv" style="max-width:460px"><h3>Mahogany · Cretan clay · sea view</h3>
-      <small data-calm="Departure date: whenever, no rush.">Departure date: TBD (hopefully never).</small></div>
-    <p class="lead rv" data-calm="Many years.">Polychronis. For every ceremony of your life. Many years.</p>
+  <!-- ============ MATCH ============ -->
+  <section id="match" class="chapter">
+    <div class="bigword" data-drift="1" aria-hidden="true">MATCH</div>
+    <div class="deco" data-speed="-.25" style="top:10%;right:5%">💍</div>
+    <div class="deco" data-speed=".2" style="top:70%;right:2%">🥂</div>
+    <div class="content">
+      <div class="chapter-head">
+        <div class="eyebrow rv">Chapter II · Match · Wedding</div>
+        <h2 class="rv" data-calm="A calm room, and a good seat for everyone.">Find the aunt before she finds you.</h2>
+        <p class="lead rv" data-calm="Polychronis plans the seating and the speeches so the day stays about the two of you.">Point the camera at the room. Polychronis boxes the aunts and counts down to the question. Then the best man speaks, and the relatives heckle.</p>
+      </div>
+      <div class="demos">
+        <article class="card aunt rv" id="aunt">
+          <span class="tag">Aunt Detector · Voice Design</span>
+          <h3>Room scan</h3>
+          <div class="room" id="room"><div class="radar"></div><div class="roomhud">● SCANNING ROOM</div></div>
+          <div class="aunt-stats">
+            <div><small>Aunts found</small><b id="auntCount">0</b></div>
+            <div><small>Until “your turn?”</small><b id="auntClock">03:00</b></div>
+          </div>
+          <div class="row"><button class="btn" id="auntBtn">Scan the room</button><span class="note">Gaze intensity × age band, thresholded</span></div>
+        </article>
+
+        <article class="card heckle tilt rv">
+          <span class="tag">Text to Dialogue</span>
+          <h3>The best man speech, heckled</h3>
+          <div class="chat" id="chat"><p class="note">Three voices, one clip, zero mercy.</p></div>
+          <div class="row"><button class="btn" id="heckleBtn">▶ Play the speech</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DISPATCH ============ -->
+  <section id="dispatch" class="chapter">
+    <div class="bigword" data-drift="-1" aria-hidden="true">DISPATCH</div>
+    <div class="content">
+      <div class="chapter-head">
+        <div class="eyebrow rv">Chapter III · Dispatch · Your final vacation</div>
+        <h2 class="rv" data-calm="Your own plan, gently made.">Check-out is flexible.</h2>
+        <p class="lead rv" data-calm="Choose what feels right, in your own time. Everything here is yours to decide.">Planned by you, for you, like booking a five-star trip. Your face picks the coffin, a sommelier picks the soil, and your own voice says goodbye.</p>
+      </div>
+      <div class="demos">
+        <article class="card coffin rv">
+          <span class="tag">Coffin Match · Swipe Deck</span>
+          <h3>Swipe right on forever</h3>
+          <div class="deck" id="deck"></div>
+          <div class="sw-actions"><button id="swNo" aria-label="Next">✕</button><button id="swYes" aria-label="Love it">♥</button></div>
+          <div class="match-pop" id="matchPop">
+            <div class="rings">💍</div>
+            <h3>It's a match!</h3>
+            <p><b id="popName"></b></p>
+            <p id="popLine">Together forever. Literally.</p>
+            <div><button class="btn" id="popClose">Keep swiping</button></div>
+          </div>
+        </article>
+
+        <article class="card soil tilt rv">
+          <span class="tag">Soil Sommelier · v4 TTS</span>
+          <h3>Choose your terroir</h3>
+          <div class="jars" id="jars"></div>
+          <div class="tasting" id="tasting"></div>
+          <div class="wave" id="soilWave"></div>
+          <div class="row"><button class="btn" id="soilBtn">▶ Hear the tasting notes</button></div>
+        </article>
+
+        <article class="card eulogy tilt rv">
+          <span class="tag">Voice Cloning · Eleven Music</span>
+          <h3>Your eulogy, in your voice</h3>
+          <div class="eul-grid">
+            <div class="rec" id="recRing"><b>0s</b></div>
+            <div><p id="recStatus">Record a 30-second sample. Opt-in, only your own voice.</p></div>
+          </div>
+          <div class="wave" id="eulWave"></div>
+          <div class="vinyl" id="vinyl"></div>
+          <p class="track-title">“Many Years” · bouzouki lo-fi · 0:20 · Eleven Music</p>
+          <div class="row"><button class="btn ghost" id="recBtn">● Record sample</button><button class="btn" id="eulBtn" disabled>▶ Play eulogy</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EPILOGUE ============ -->
+  <section id="finale" class="chapter">
+    <div class="bigword" data-drift="1" aria-hidden="true">ΠΟΛΛΑ ΤΑ ΕΤΗ</div>
+    <div class="content">
+      <div class="chapter-head">
+        <div class="eyebrow rv">Epilogue · Checkout</div>
+        <h2 class="rv" data-calm="Your plan is saved.">Your Forever Package is booked.</h2>
+      </div>
+
+      <div class="pass rv" id="pass">
+        <div class="pass-main">
+          <div class="airline"><span>Polychronis Air</span><small>Boarding pass · Forever class</small></div>
+          <div class="route"><b>HERE</b><span class="path"></span><b>SEA VIEW</b></div>
+          <div class="fields">
+            <div class="field"><small>Passenger</small><b>You, pre-planned</b></div>
+            <div class="field"><small>Seat</small><b>1A · Mahogany</b></div>
+            <div class="field"><small>Soil</small><b>Cretan red clay</b></div>
+            <div class="field"><small>Gate</small><b>Olive grove</b></div>
+            <div class="field"><small>Soundtrack</small><b>“Many Years”</b></div>
+            <div class="field"><small>Departure</small><b data-calm="Whenever the time comes">TBD (hopefully never)</b></div>
+          </div>
+        </div>
+        <div class="pass-stub">
+          <div class="airline"><small>Lifetime Pass</small></div>
+          <div class="field"><small>Ceremonies</small><b>3 of 3 ✓</b></div>
+          <div class="barcode"></div>
+          <div class="field"><small>Flight</small><b>PX 001</b></div>
+        </div>
+        <div class="pass-stamp">PLANNED BY YOU</div>
+      </div>
+
+      <div class="finale-cta rv">
+        <button class="btn big" id="lanternBtn">✦ Release lanterns</button>
+        <span class="note">Or click anywhere in the night sky.</span>
+      </div>
+      <p class="many rv"><span class="serif">Πολλά τα έτη.</span> Many years.</p>
+      <div class="biz rv">
+        <span><b>Booking commission</b> on venues, priests, caterers, funeral homes</span>
+        <span><b>Lifetime Pass</b>: one subscription, baptism to Dispatch</span>
+        <span><b>White label</b> for venues and funeral homes</span>
+      </div>
+    </div>
   </section>
 </main>
 
-<script>
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(a,b,v)=>{const t=clamp((v-a)/((b-a)||1));return t*t*(3-2*t)};
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-const css=c=>`rgb(${c.join(",")})`;
+<!-- ============ Polychronis, the concierge ============ -->
+<aside class="dock" id="dock">
+  <div class="dock-bubble" id="dockBubble"><b>Polychronis</b><span id="dockText"></span></div>
+  <button class="dock-avatar" id="dockAvatar" aria-label="Hear Polychronis">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M12 100c2-20 16-30 38-30s36 10 38 30z" fill="#2c3a6b"/>
+      <path d="M38 72l12 14 12-14z" fill="#fff"/>
+      <path d="M50 80l-9-5v10zM50 80l9-5v10z" fill="#e8b84a"/><circle cx="50" cy="80" r="2.6" fill="#c9952a"/>
+      <circle cx="25" cy="48" r="5" fill="#f1c7a3"/><circle cx="75" cy="48" r="5" fill="#f1c7a3"/>
+      <circle cx="50" cy="46" r="25" fill="#f1c7a3"/>
+      <path d="M25 42c0-16 12-22 25-22s25 6 25 22c-4-8-12-11-20-11-3 4-12 6-30 11z" fill="#3a3a48"/>
+      <path d="M58 25q8 1 12 7" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M37 44q4-4 8 0M55 44q4-4 8 0" stroke="#2b2b40" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M35 38l9-2M56 36l9 2" stroke="#3a3a48" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse class="mouth" cx="50" cy="63" rx="5" ry="3" fill="#8a3b3b"/>
+      <path d="M50 57c-6-4-14-4-19 2-2 2-5 1-6-1 2 6 9 7 14 4 4-2 8-3 11-1 3-2 7-1 11 1 5 3 12 2 14-4-1 2-4 3-6 1-5-6-13-6-19-2z" fill="#4a3a32"/>
+      <ellipse cx="50" cy="52" rx="4.5" ry="3.5" fill="#e3a888"/>
+      <circle cx="36" cy="52" r="3.5" fill="#ff9ec4" opacity=".35"/><circle cx="64" cy="52" r="3.5" fill="#ff9ec4" opacity=".35"/>
+    </svg>
+    <span class="mic">🎙</span>
+  </button>
+</aside>
 
-/* ---------- scene palette per section: hero, hatch, match, dispatch, close ---------- */
-const P=[
- {b1:"#fff3c4",b2:"#bfe3ff",fg:"#2b3a55",ac:"#ff9ec4",ca:.7, h:["#bfe8c4","#9fd8b0","#7cc79a"]},
- {b1:"#d8efff",b2:"#fff9f2",fg:"#2b4a6b",ac:"#6cb8ff",ca:.7, h:["#c4ecd0","#a4dfb8","#82cfa2"]},
- {b1:"#ffd9e4",b2:"#ffb3c7",fg:"#6b2142",ac:"#ff5c8a",ca:.62,h:["#f9c4d6","#f2a8c2","#e98cb0"]},
- {b1:"#2b2850",b2:"#12102a",fg:"#e3dcf7",ac:"#a995e6",ca:.09,h:["#3a3566","#2c2854","#1f1c40"]},
- {b1:"#161432",b2:"#0b0a1c",fg:"#cfc7ea",ac:"#8f7fd0",ca:.07,h:["#26224a","#1b1838","#12102a"]}];
-const secs=$$("section"),root=document.documentElement.style;
-let stops=[0,.25,.5,.75,1];
-
-/* ---------- life stages: age keyed to the five sections ---------- */
-const AGE_AT=[0,1,30,80,86];
-const ageOf=p=>{let i=0;while(i<3&&p>stops[i+1])i++;return AGE_AT[i]+(AGE_AT[i+1]-AGE_AT[i])*clamp((p-stops[i])/((stops[i+1]-stops[i])||1))};
-// [age, legH, torsoH, headScale(radius), bodyW]
-const BODY=[[0,12,30,23,30],[1,20,34,22,32],[6,44,44,21,34],[14,66,56,20,38],[22,80,62,20,40],[60,80,62,20,42],[80,74,60,20,42],[90,68,58,20,42]];
-// [age, shirt, hair]
-const LOOK=[[0,"#9fd4ff","#caa27a"],[1,"#8fd0ff","#b78d63"],[6,"#ffd166","#8a5f3c"],[14,"#7bd389","#6b4a32"],[22,"#ff8fb1","#5a3b2e"],[30,"#3b4a7a","#5a3b2e"],[50,"#5d6a9a","#5a3b2e"],[65,"#8a86b8","#9c9c9c"],[80,"#a995e6","#f1f1f1"],[90,"#a995e6","#fafafa"]];
-function interp(tab,age,col){let i=0;while(i<tab.length-2&&age>tab[i+1][0])i++;const a=tab[i],b=tab[i+1],t=clamp((age-a[0])/(b[0]-a[0]));
-  return a.slice(1).map((v,k)=>col&&col[k]?css(mix(hex(v),hex(b[k+1]),t)):v+(b[k+1]-v)*t)}
-const S=(id,o)=>{const e=$("#"+id);for(const k in o)e.setAttribute(k,o[k]);return e};
-function drawPerson(age){
-  const [legH,torsoH,headR,bw]=interp(BODY,age);
-  const [shirt,hair]=(()=>{let i=0;while(i<LOOK.length-2&&age>LOOK[i+1][0])i++;const a=LOOK[i],b=LOOK[i+1],t=clamp((age-a[0])/(b[0]-a[0]));return [css(mix(hex(a[1]),hex(b[1]),t)),css(mix(hex(a[2]),hex(b[2]),t))]})();
-  const lw=bw*.4;
-  S("legL1",{x:-bw*.46,y:-legH,width:lw,height:legH});S("legL2",{x:-bw*.46-2,y:-6,width:lw+5,height:6});
-  S("legR1",{x:bw*.06,y:-legH,width:lw,height:legH});S("legR2",{x:bw*.06-1,y:-6,width:lw+5,height:6});
-  const hunch=sm(55,88,age)*13;
-  $("#torso").setAttribute("transform",`translate(0,${-legH+5}) rotate(${hunch.toFixed(1)})`);
-  S("body",{x:-bw/2,y:-torsoH,width:bw,height:torsoH,fill:shirt,rx:bw*.32});
-  const aw=bw*.22,ah=torsoH*.82;
-  for(const [id,sx] of [["armL",-1],["armR",1]]){
-    S(id,{x:sx<0?-bw/2-aw+3:bw/2-3,y:-torsoH+7,width:aw,height:ah,fill:shirt});
-    S("hand"+id.slice(3),{cx:(sx<0?-bw/2-aw+3:bw/2-3)+aw/2,cy:-torsoH+7+ah,r:aw*.62});
-  }
-  S("tie",{transform:`translate(0,${-torsoH+9})`,opacity:(sm(18,26,age)*(1-sm(34,44,age))).toFixed(2)});
-  S("head",{transform:`translate(0,${-torsoH-headR*.72}) scale(${(headR/20).toFixed(3)})`});
-  S("hair",{fill:hair,opacity:(age<2?.55:1-sm(62,92,age)*.55).toFixed(2)});
-  S("wrinkles",{opacity:sm(40,80,age).toFixed(2)});
-  S("glasses",{opacity:sm(48,60,age).toFixed(2)});
-  S("cane",{opacity:sm(66,78,age).toFixed(2),transform:`translate(${(bw/2-8)-26},0)`});
-  $("#agetxt").textContent=age<1?"newborn":age<2?"1 year":`age ${Math.round(age)}`;
-}
-
-/* ---------- hills ---------- */
-function wave(base,amp,f,ph){let d="M0 200L0 "+base;for(let x=0;x<=1000;x+=10)d+=`L${x} ${(base+amp*Math.sin(x*f+ph)+amp*.45*Math.sin(x*f*2.3+ph*1.7)).toFixed(1)}`;return d+"L1000 200Z"}
-$("#hill1 path").setAttribute("d",wave(70,34,.011,0));
-$("#hill2 path").setAttribute("d",wave(88,30,.016,2));
-$("#hill3 path").setAttribute("d",wave(110,24,.024,4));
-
-/* ---------- layout ---------- */
-function layout(){
-  const H=document.documentElement.scrollHeight-innerHeight||1;
-  stops=secs.map(s=>clamp((s.offsetTop+s.offsetHeight/2-innerHeight/2)/H));stops[0]=0;stops[stops.length-1]=1;
-  $$(".station").forEach(st=>{const i=secs.findIndex(s=>s.id===st.dataset.for);st._p=stops[i];st.style.top=(6+88*stops[i])+"vh"});
-  fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio;
-}
-
-/* ---------- particles (bubbles → hearts → fireflies) + night stars ---------- */
-const fx=$("#fx"),g=fx.getContext("2d");let parts=[],lastY=scrollY,vel=0,tm=0;
-const nstars=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*.65,r:.4+Math.random()*1.4,ph:Math.random()*6.28}));
-const PASTEL=["#ffd1e8","#bfe3ff","#fff1a8","#c9f2d6","#e5d4ff"];
-function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x-s,y-s*.5,x-s*.5,y-s*1.2,x,y-s*.5);c.bezierCurveTo(x+s*.5,y-s*1.2,x+s,y-s*.5,x,y+s*.3);c.fill()}
-function spawn(wB,wL){
-  const r=Math.random(),z=.4+Math.random()*1.0,x=Math.random()*innerWidth;
-  const p={x,z,a:Math.random()*6.28,rot:Math.random()*6.28,vr:(Math.random()-.5)*.04};
-  if(r<wB){const bub=Math.random()<.55;p.k=bub?"bubble":"confetti";p.y=innerHeight+30;p.vy=-(.3+Math.random()*.6)*z;p.s=bub?6+Math.random()*16*z:5+Math.random()*5;p.c=PASTEL[Math.floor(Math.random()*5)];if(!bub){p.y=-20;p.vy=(.6+Math.random())*z}}
-  else if(r<wB+wL){const h=Math.random()<.6;p.k=h?"heart":"petal";p.c=h?(Math.random()<.5?"#ff6f9c":"#ffb3c7"):"#ffd9e4";p.s=(h?7:6)+Math.random()*10*z;p.y=h?innerHeight+30:-20;p.vy=h?-(.4+Math.random()*.6)*z:(.5+Math.random()*.7)*z}
-  else{p.k="fly";p.y=innerHeight*(.3+Math.random()*.7);p.vy=-.05;p.s=1.6+Math.random()*2.2;p.c="#ffe9a3";p.life=0}
-  parts.push(p)
-}
-function drawFx(p,dt){
-  const night=sm(stops[2],stops[3],p),wB=1-sm(stops[1],stops[2],p),wN=night,wL=Math.max(0,1-wB-wN);
-  const dpr=devicePixelRatio;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,innerWidth,innerHeight);
-  if(night>.02){for(const s of nstars){const a=night*(.45+.55*Math.sin(tm*.002+s.ph));g.globalAlpha=Math.max(0,a);g.fillStyle="#fff";g.beginPath();g.arc(s.x*innerWidth,s.y*innerHeight-vel*.2*s.r,s.r,0,6.28);g.fill()}}
-  if(parts.length<(wN>.5?42:64)&&Math.random()<.35)spawn(wB*(1-wN),wL);
-  for(const q of parts){
-    q.a+=.012*dt;q.rot+=q.vr*dt;q.y+=q.vy*dt*1.4-vel*q.z*.5;q.x+=Math.sin(q.a)*.5*q.z;
-    g.save();g.translate(q.x,q.y);g.rotate(q.rot);
-    if(q.k==="bubble"){g.globalAlpha=.55;g.strokeStyle="#fff";g.lineWidth=1.5;g.fillStyle=q.c;g.beginPath();g.arc(0,0,q.s,0,6.28);g.globalAlpha=.25;g.fill();g.globalAlpha=.8;g.stroke();g.fillStyle="#fff";g.globalAlpha=.8;g.beginPath();g.arc(-q.s*.3,-q.s*.3,q.s*.18,0,6.28);g.fill()}
-    else if(q.k==="confetti"){g.globalAlpha=.85;g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s/4,q.s,q.s/2)}
-    else if(q.k==="heart"){g.globalAlpha=.8;g.fillStyle=q.c;heart(g,0,0,q.s)}
-    else if(q.k==="petal"){g.globalAlpha=.8;g.fillStyle=q.c;g.beginPath();g.ellipse(0,0,q.s,q.s*.5,0,0,6.28);g.fill()}
-    else{q.life+=dt;const tw=.5+.5*Math.sin(q.life*.05+q.a);g.globalAlpha=.35+.65*tw;g.shadowColor="#ffe9a3";g.shadowBlur=14;g.fillStyle=q.c;g.beginPath();g.arc(0,0,q.s,0,6.28);g.fill()}
-    g.restore();
-  }
-  parts=parts.filter(q=>q.y>-60&&q.y<innerHeight+60&&q.x>-40&&q.x<innerWidth+40);g.globalAlpha=1;
-}
-
-/* ---------- main loop ---------- */
-let walkT=0,last=performance.now();
-function frame(now){
-  const dt=Math.min(3,(now-last)/16.7);last=now;tm=now;
-  const H=document.documentElement.scrollHeight-innerHeight||1,p=clamp(scrollY/H);
-  vel+=((scrollY-lastY)-vel)*.2;lastY=scrollY;
-  if(Math.abs(vel)>.4){walkT=now}$("#walker").classList.toggle("walking",now-walkT<180);
-  // palette
-  let i=0;while(i<stops.length-2&&p>stops[i+1])i++;
-  const t=clamp((p-stops[i])/((stops[i+1]-stops[i])||1)),A=P[i],B=P[i+1];
-  const L=(a,b)=>css(mix(hex(a),hex(b),t));
-  root.setProperty("--bg1",L(A.b1,B.b1));root.setProperty("--bg2",L(A.b2,B.b2));root.setProperty("--fg",L(A.fg,B.fg));root.setProperty("--accent",L(A.ac,B.ac));
-  root.setProperty("--card",`rgba(255,255,255,${(A.ca+(B.ca-A.ca)*t).toFixed(2)})`);
-  for(let k=0;k<3;k++)root.setProperty("--h"+(k+1),L(A.h[k],B.h[k]));
-  // sun → moon along an arc
-  const night=sm(stops[2],stops[3],p),orb=$("#orb");
-  orb.style.transform=`translate(${(6+78*p)*innerWidth/100}px,${(60-48*Math.sin(Math.PI*p))*innerHeight/100}px)`;
-  const oc=mix(hex("#ffd34e"),hex("#f1ecff"),night);orb.style.background=css(oc);
-  orb.style.boxShadow=`0 0 ${60+40*(1-night)}px ${24+10*(1-night)}px rgba(${oc.join(",")},.45)`;orb.style.setProperty("--moon",night.toFixed(2));
-  // hills parallax (different speeds = depth)
-  [["#hill1",40],["#hill2",95],["#hill3",170]].forEach(([id,sp])=>$(id).style.transform=`translateX(${-p*sp}vw)`);
-  // timeline walker
-  const y=6+88*p;$("#walker").style.top=y+"vh";$(".fill").style.height=(88*p)+"vh";
-  $$(".station").forEach(st=>st.classList.toggle("on",Math.abs(p-st._p)<.1));
-  drawPerson(ageOf(p));
-  // parallax decor
-  $$(".deco").forEach(d=>{const sp=parseFloat(d.dataset.speed),rc=d.parentElement.getBoundingClientRect();
-    d.style.transform=`translateY(${(rc.top+rc.height/2-innerHeight/2)*sp}px)`});
-  drawFx(p,dt);
-  requestAnimationFrame(frame);
-}
-
-/* ---------- stars inside dispatch (extra parallax depth) ---------- */
-const sg=$("#stars");for(let k=0;k<40;k++){const s=document.createElement("i");s.className="deco";s.dataset.speed=(Math.random()*.4-.2).toFixed(2);
- s.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;width:${2+Math.random()*3}px;height:${2+Math.random()*3}px;border-radius:50%;background:#fff;opacity:${.3+Math.random()*.6}`;sg.appendChild(s)}
-
-/* ---------- reveal on scroll ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
-$$(".rv").forEach((e,k)=>{e.style.transitionDelay=(k%4)*90+"ms";io.observe(e)});
-$$(".bar").forEach(b=>io.observe(b));
-
-/* ---------- respect mode + speech ---------- */
-const rm=$(".respect");$$("[data-calm]").forEach(e=>e._joke=e.innerHTML);
-rm.onclick=()=>{const on=rm.getAttribute("aria-checked")!=="true";rm.setAttribute("aria-checked",on);$$("[data-calm]").forEach(e=>e.innerHTML=on?e.dataset.calm:e._joke)};
-$$("[data-say]").forEach(b=>b.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.rate=.95;speechSynthesis.speak(u)}catch(e){}});
-
-addEventListener("resize",layout);
-addEventListener("load",()=>{layout();requestAnimationFrame(frame)});
-</script>
+<script src="js/util.js"></script>
+<script src="js/story.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/person.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
