@@ -66,7 +66,9 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 .walker svg #torsoWrap{transition:none}
 .walking #bob{animation:stepbob .45s ease-in-out infinite alternate}
 @keyframes stepbob{to{transform:translateY(-3px)}}
-.station{position:absolute;left:126px;width:84px;transform:translate(-50%,-50%) scale(.75);text-align:center;opacity:.5;transition:.6s cubic-bezier(.2,.8,.2,1)}
+.station{pointer-events:auto;cursor:pointer;color:inherit;text-decoration:none;position:absolute;left:126px;width:84px;transform:translate(-50%,-50%) scale(.75);text-align:center;opacity:.5;transition:.6s cubic-bezier(.2,.8,.2,1)}
+.station:hover{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+.station:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:16px}
 .station.on{transform:translate(-50%,-50%) scale(1.1);opacity:1}
 .station svg{width:72px;height:72px;display:block;margin:0 auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
 .station span{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--card);padding:2px 8px;border-radius:9px;white-space:nowrap}
@@ -94,11 +96,11 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
 
 <button class="respect" role="switch" aria-checked="false" aria-label="Respect Mode"><i></i>Respect Mode</button>
 
-<aside class="timeline" aria-hidden="true">
-  <div class="rail"></div><div class="fill"></div>
+<nav class="timeline" aria-label="Life timeline">
+  <div class="rail" aria-hidden="true"></div><div class="fill" aria-hidden="true"></div>
 
   <!-- the person: one figure that is re-drawn for every age -->
-  <div class="walker" id="walker">
+  <div class="walker" id="walker" aria-hidden="true">
     <svg viewBox="-50 -200 100 200">
       <ellipse cx="0" cy="0" rx="26" ry="4.5" fill="rgba(0,0,0,.2)"/>
       <g id="bob">
@@ -127,18 +129,18 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%}
     <div class="age" id="agetxt">age 0</div>
   </div>
 
-  <div class="station" data-for="hatch">
+  <a class="station" data-for="hatch" href="#hatch" aria-label="Jump to hatch">
     <svg viewBox="0 0 100 100" class="bobA"><circle cx="50" cy="56" r="30" fill="#ffd9bf"/><path d="M20 48a30 26 0 0 1 60 0z" fill="#8fd0ff"/><circle cx="50" cy="20" r="7" fill="#ff9ec4"/><circle cx="39" cy="58" r="4.5" fill="#2b3a55"/><circle cx="61" cy="58" r="4.5" fill="#2b3a55"/><circle cx="37.5" cy="56.5" r="1.4" fill="#fff"/><circle cx="59.5" cy="56.5" r="1.4" fill="#fff"/><path d="M42 70q8 8 16 0" stroke="#2b3a55" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="30" cy="68" r="5" fill="#ffb3c7" opacity=".7"/><circle cx="70" cy="68" r="5" fill="#ffb3c7" opacity=".7"/></svg>
-    <span>Baptism</span></div>
+    <span>Baptism</span></a>
 
-  <div class="station" data-for="match">
+  <a class="station" data-for="match" href="#match" aria-label="Jump to match">
     <svg viewBox="0 0 100 100" class="tap"><path d="M26 90c0-30 10-44 24-44s24 14 24 44z" fill="#fff"/><path d="M50 8c-22 0-30 22-30 44 10-6 20-8 30-8s20 2 30 8c0-22-8-44-30-44z" fill="#f7d6e0" opacity=".9"/><circle cx="50" cy="36" r="17" fill="#ffd9bf"/><path d="M33 34c4-14 30-14 34 0-8-4-26-4-34 0z" fill="#5a3b2e"/><circle cx="44" cy="38" r="2.6" fill="#2b3a55"/><circle cx="57" cy="38" r="2.6" fill="#2b3a55"/><path d="M45 45q5 4 10 0" stroke="#d6336c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="72" cy="66" r="9" fill="#ff6f9c"/><circle cx="66" cy="62" r="6" fill="#ff9ec4"/><path d="M72 74v14" stroke="#4caf50" stroke-width="3"/></svg>
-    <span>Waiting…</span></div>
+    <span>Waiting…</span></a>
 
-  <div class="station" data-for="dispatch">
+  <a class="station" data-for="dispatch" href="#dispatch" aria-label="Jump to dispatch">
     <svg viewBox="0 0 100 100" class="wob"><path d="M34 8h32l22 24-14 62H26L12 32z" fill="#b9a6e8"/><path d="M34 8h32l22 24H12z" fill="#d9ccf2"/><rect x="36" y="46" width="28" height="9" rx="4" fill="#fff" opacity=".8"/><circle cx="50" cy="26" r="4" fill="#ff9ec4"/><circle cx="41" cy="22" r="3" fill="#ffd166"/><circle cx="59" cy="22" r="3" fill="#8fd0ff"/><rect x="62" y="66" width="30" height="20" rx="5" fill="#fff9f2"/><text x="77" y="80" font-size="9" text-anchor="middle" fill="#2b3a55" font-family="sans-serif" font-weight="800">TBD</text></svg>
-    <span>Booked</span></div>
-</aside>
+    <span>Booked</span></a>
+</nav>
 
 <main>
   <!-- HERO -->
